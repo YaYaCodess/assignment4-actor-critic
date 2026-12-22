@@ -1,0 +1,14 @@
+.venv/
+.work/
+.cache/
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
+wandb/
+smoke/
+rerun/
+Assignment4*.docx.pdf
+submission.txt
+.env
+.netrc

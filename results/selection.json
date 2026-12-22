@@ -1,0 +1,470 @@
+[
+  {
+    "env": "CartPole-v1",
+    "method": "PPO",
+    "gamma": 0.7,
+    "lr": 0.0001,
+    "validation": 500.0,
+    "decisions": 24576,
+    "steps": 24576,
+    "seconds": 5.201467290986329,
+    "avg_validation": 390.45,
+    "full_steps": 32768,
+    "full_seconds": 7.747749498987105,
+    "folder": "trials/CartPole-v1/PPO/g0.7-lr0.0001",
+    "folders": [
+      "trials/CartPole-v1/PPO/g0.7-lr0.0001",
+      "refits/CartPole-v1/PPO/g0.7-lr0.0001/n24576-offset20000",
+      "refits/CartPole-v1/PPO/g0.7-lr0.0001/n24576-offset40000"
+    ],
+    "scores": [
+      500.0,
+      358.3,
+      360.8
+    ],
+    "mean_validation": 406.3666666666667,
+    "selected": true
+  },
+  {
+    "env": "CartPole-v1",
+    "method": "PPO",
+    "gamma": 0.99,
+    "lr": 0.001,
+    "validation": 500.0,
+    "decisions": 24576,
+    "steps": 24576,
+    "seconds": 6.799781999958213,
+    "avg_validation": 267.5,
+    "full_steps": 32768,
+    "full_seconds": 8.798088374955114,
+    "folder": "trials/CartPole-v1/PPO/g0.99-lr0.001",
+    "folders": [
+      "trials/CartPole-v1/PPO/g0.99-lr0.001",
+      "refits/CartPole-v1/PPO/g0.99-lr0.001/n24576-offset20000",
+      "refits/CartPole-v1/PPO/g0.99-lr0.001/n24576-offset40000"
+    ],
+    "scores": [
+      500.0,
+      217.3,
+      500.0
+    ],
+    "mean_validation": 405.76666666666665,
+    "selected": false
+  },
+  {
+    "env": "CartPole-v1",
+    "method": "A2C",
+    "gamma": 0.99,
+    "lr": 1e-05,
+    "validation": 500.0,
+    "decisions": 16384,
+    "steps": 16384,
+    "seconds": 2.1633696680073626,
+    "avg_validation": 406.275,
+    "full_steps": 32768,
+    "full_seconds": 4.104546126967762,
+    "folder": "trials/CartPole-v1/A2C/g0.99-lr1e-05",
+    "folders": [
+      "trials/CartPole-v1/A2C/g0.99-lr1e-05",
+      "refits/CartPole-v1/A2C/g0.99-lr1e-05/n16384-offset20000",
+      "refits/CartPole-v1/A2C/g0.99-lr1e-05/n16384-offset40000"
+    ],
+    "scores": [
+      500.0,
+      70.4,
+      65.1
+    ],
+    "mean_validation": 211.83333333333334,
+    "selected": true
+  },
+  {
+    "env": "CartPole-v1",
+    "method": "A2C",
+    "gamma": 0.9,
+    "lr": 1e-05,
+    "validation": 500.0,
+    "decisions": 16384,
+    "steps": 16384,
+    "seconds": 1.808268417022191,
+    "avg_validation": 395.65,
+    "full_steps": 32768,
+    "full_seconds": 3.598806791997049,
+    "folder": "trials/CartPole-v1/A2C/g0.9-lr1e-05",
+    "folders": [
+      "trials/CartPole-v1/A2C/g0.9-lr1e-05",
+      "refits/CartPole-v1/A2C/g0.9-lr1e-05/n16384-offset20000",
+      "refits/CartPole-v1/A2C/g0.9-lr1e-05/n16384-offset40000"
+    ],
+    "scores": [
+      500.0,
+      63.3,
+      60.4
+    ],
+    "mean_validation": 207.9,
+    "selected": false
+  },
+  {
+    "env": "CartPole-v1",
+    "method": "SAC",
+    "gamma": 0.5,
+    "lr": 0.001,
+    "validation": 500.0,
+    "decisions": 8192,
+    "steps": 8192,
+    "seconds": 1.981769207981415,
+    "avg_validation": 415.425,
+    "full_steps": 32768,
+    "full_seconds": 8.105231582943816,
+    "folder": "trials/CartPole-v1/SAC/g0.5-lr0.001",
+    "folders": [
+      "trials/CartPole-v1/SAC/g0.5-lr0.001",
+      "refits/CartPole-v1/SAC/g0.5-lr0.001/n8192-offset20000",
+      "refits/CartPole-v1/SAC/g0.5-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      500.0,
+      196.7,
+      500.0
+    ],
+    "mean_validation": 398.9,
+    "selected": true
+  },
+  {
+    "env": "CartPole-v1",
+    "method": "SAC",
+    "gamma": 0.7,
+    "lr": 0.001,
+    "validation": 464.3,
+    "decisions": 32768,
+    "steps": 32768,
+    "seconds": 9.745562958007213,
+    "avg_validation": 286.075,
+    "full_steps": 32768,
+    "full_seconds": 9.745562958007213,
+    "folder": "trials/CartPole-v1/SAC/g0.7-lr0.001",
+    "folders": [
+      "trials/CartPole-v1/SAC/g0.7-lr0.001",
+      "refits/CartPole-v1/SAC/g0.7-lr0.001/n32768-offset20000",
+      "refits/CartPole-v1/SAC/g0.7-lr0.001/n32768-offset40000"
+    ],
+    "scores": [
+      464.3,
+      390.5,
+      160.7
+    ],
+    "mean_validation": 338.5,
+    "selected": false
+  },
+  {
+    "env": "Acrobot-v1",
+    "method": "PPO",
+    "gamma": 0.7,
+    "lr": 0.001,
+    "validation": -81.8,
+    "decisions": 16384,
+    "steps": 64851,
+    "seconds": 5.230609208054375,
+    "avg_validation": -194.25,
+    "full_steps": 64851,
+    "full_seconds": 5.230609208054375,
+    "folder": "trials/Acrobot-v1/PPO/g0.7-lr0.001",
+    "folders": [
+      "trials/Acrobot-v1/PPO/g0.7-lr0.001",
+      "refits/Acrobot-v1/PPO/g0.7-lr0.001/n16384-offset20000",
+      "refits/Acrobot-v1/PPO/g0.7-lr0.001/n16384-offset40000"
+    ],
+    "scores": [
+      -81.8,
+      -87.9,
+      -429.1
+    ],
+    "mean_validation": -199.60000000000002,
+    "selected": false
+  },
+  {
+    "env": "Acrobot-v1",
+    "method": "PPO",
+    "gamma": 0.99,
+    "lr": 0.001,
+    "validation": -82.2,
+    "decisions": 8192,
+    "steps": 32427,
+    "seconds": 4.711921666981652,
+    "avg_validation": -85.4,
+    "full_steps": 64710,
+    "full_seconds": 8.967625250923447,
+    "folder": "trials/Acrobot-v1/PPO/g0.99-lr0.001",
+    "folders": [
+      "trials/Acrobot-v1/PPO/g0.99-lr0.001",
+      "refits/Acrobot-v1/PPO/g0.99-lr0.001/n8192-offset20000",
+      "refits/Acrobot-v1/PPO/g0.99-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      -82.2,
+      -93.5,
+      -84.4
+    ],
+    "mean_validation": -86.7,
+    "selected": true
+  },
+  {
+    "env": "Acrobot-v1",
+    "method": "A2C",
+    "gamma": 0.7,
+    "lr": 0.001,
+    "validation": -80.0,
+    "decisions": 12288,
+    "steps": 48873,
+    "seconds": 3.108408249972854,
+    "avg_validation": -190.45,
+    "full_steps": 65034,
+    "full_seconds": 4.177552499982994,
+    "folder": "trials/Acrobot-v1/A2C/g0.7-lr0.001",
+    "folders": [
+      "trials/Acrobot-v1/A2C/g0.7-lr0.001",
+      "refits/Acrobot-v1/A2C/g0.7-lr0.001/n12288-offset20000",
+      "refits/Acrobot-v1/A2C/g0.7-lr0.001/n12288-offset40000"
+    ],
+    "scores": [
+      -80.0,
+      -93.4,
+      -85.1
+    ],
+    "mean_validation": -86.16666666666667,
+    "selected": true
+  },
+  {
+    "env": "Acrobot-v1",
+    "method": "A2C",
+    "gamma": 0.9,
+    "lr": 0.001,
+    "validation": -85.9,
+    "decisions": 8192,
+    "steps": 32593,
+    "seconds": 4.226510624983348,
+    "avg_validation": -107.5,
+    "full_steps": 64928,
+    "full_seconds": 8.056470124982297,
+    "folder": "trials/Acrobot-v1/A2C/g0.9-lr0.001",
+    "folders": [
+      "trials/Acrobot-v1/A2C/g0.9-lr0.001",
+      "refits/Acrobot-v1/A2C/g0.9-lr0.001/n8192-offset20000",
+      "refits/Acrobot-v1/A2C/g0.9-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      -85.9,
+      -111.8,
+      -107.3
+    ],
+    "mean_validation": -101.66666666666667,
+    "selected": false
+  },
+  {
+    "env": "Acrobot-v1",
+    "method": "SAC",
+    "gamma": 0.7,
+    "lr": 0.001,
+    "validation": -97.4,
+    "decisions": 16384,
+    "steps": 65354,
+    "seconds": 8.930444707977585,
+    "avg_validation": -310.35,
+    "full_steps": 65354,
+    "full_seconds": 8.930444707977585,
+    "folder": "trials/Acrobot-v1/SAC/g0.7-lr0.001",
+    "folders": [
+      "trials/Acrobot-v1/SAC/g0.7-lr0.001",
+      "refits/Acrobot-v1/SAC/g0.7-lr0.001/n16384-offset20000",
+      "refits/Acrobot-v1/SAC/g0.7-lr0.001/n16384-offset40000"
+    ],
+    "scores": [
+      -97.4,
+      -113.7,
+      -128.6
+    ],
+    "mean_validation": -113.23333333333333,
+    "selected": true
+  },
+  {
+    "env": "Acrobot-v1",
+    "method": "SAC",
+    "gamma": 0.99,
+    "lr": 0.001,
+    "validation": -103.5,
+    "decisions": 12288,
+    "steps": 48918,
+    "seconds": 11.29812208400108,
+    "avg_validation": -320.025,
+    "full_steps": 65066,
+    "full_seconds": 15.061744458973408,
+    "folder": "trials/Acrobot-v1/SAC/g0.99-lr0.001",
+    "folders": [
+      "trials/Acrobot-v1/SAC/g0.99-lr0.001",
+      "refits/Acrobot-v1/SAC/g0.99-lr0.001/n12288-offset20000",
+      "refits/Acrobot-v1/SAC/g0.99-lr0.001/n12288-offset40000"
+    ],
+    "scores": [
+      -103.5,
+      -169.2,
+      -223.2
+    ],
+    "mean_validation": -165.29999999999998,
+    "selected": false
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "PPO",
+    "gamma": 0.5,
+    "lr": 0.001,
+    "validation": -106.4,
+    "decisions": 8192,
+    "steps": 157731,
+    "seconds": 1.8531067090225406,
+    "avg_validation": -149.275,
+    "full_steps": 157731,
+    "full_seconds": 1.8531067090225406,
+    "folder": "trials/MountainCar-v0/PPO/g0.5-lr0.001",
+    "folders": [
+      "trials/MountainCar-v0/PPO/g0.5-lr0.001",
+      "refits/MountainCar-v0/PPO/g0.5-lr0.001/n8192-offset20000",
+      "refits/MountainCar-v0/PPO/g0.5-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      -106.4,
+      -134.8,
+      -140.4
+    ],
+    "mean_validation": -127.2,
+    "selected": false
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "PPO",
+    "gamma": 0.9,
+    "lr": 0.001,
+    "validation": -110.0,
+    "decisions": 8192,
+    "steps": 157033,
+    "seconds": 3.74239516799571,
+    "avg_validation": -134.575,
+    "full_steps": 157033,
+    "full_seconds": 3.74239516799571,
+    "folder": "trials/MountainCar-v0/PPO/g0.9-lr0.001",
+    "folders": [
+      "trials/MountainCar-v0/PPO/g0.9-lr0.001",
+      "refits/MountainCar-v0/PPO/g0.9-lr0.001/n8192-offset20000",
+      "refits/MountainCar-v0/PPO/g0.9-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      -110.0,
+      -128.7,
+      -111.7
+    ],
+    "mean_validation": -116.8,
+    "selected": true
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "A2C",
+    "gamma": 0.99,
+    "lr": 0.001,
+    "validation": -165.3,
+    "decisions": 8192,
+    "steps": 161203,
+    "seconds": 3.1715127080096863,
+    "avg_validation": -191.325,
+    "full_steps": 161203,
+    "full_seconds": 3.1715127080096863,
+    "folder": "trials/MountainCar-v0/A2C/g0.99-lr0.001",
+    "folders": [
+      "trials/MountainCar-v0/A2C/g0.99-lr0.001",
+      "refits/MountainCar-v0/A2C/g0.99-lr0.001/n8192-offset20000",
+      "refits/MountainCar-v0/A2C/g0.99-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      -165.3,
+      -143.8,
+      -165.2
+    ],
+    "mean_validation": -158.1,
+    "selected": true
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "A2C",
+    "gamma": 0.99,
+    "lr": 1e-05,
+    "validation": -170.1,
+    "decisions": 6144,
+    "steps": 122286,
+    "seconds": 2.7941732089966536,
+    "avg_validation": -186.5,
+    "full_steps": 163080,
+    "full_seconds": 3.6647591670043766,
+    "folder": "trials/MountainCar-v0/A2C/g0.99-lr1e-05",
+    "folders": [
+      "trials/MountainCar-v0/A2C/g0.99-lr1e-05",
+      "refits/MountainCar-v0/A2C/g0.99-lr1e-05/n6144-offset20000",
+      "refits/MountainCar-v0/A2C/g0.99-lr1e-05/n6144-offset40000"
+    ],
+    "scores": [
+      -170.1,
+      -153.8,
+      -164.5
+    ],
+    "mean_validation": -162.8,
+    "selected": false
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "SAC",
+    "gamma": 0.7,
+    "lr": 0.001,
+    "validation": -123.2,
+    "decisions": 8192,
+    "steps": 160864,
+    "seconds": 3.393595458997879,
+    "avg_validation": -167.675,
+    "full_steps": 160864,
+    "full_seconds": 3.393595458997879,
+    "folder": "trials/MountainCar-v0/SAC/g0.7-lr0.001",
+    "folders": [
+      "trials/MountainCar-v0/SAC/g0.7-lr0.001",
+      "refits/MountainCar-v0/SAC/g0.7-lr0.001/n8192-offset20000",
+      "refits/MountainCar-v0/SAC/g0.7-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      -123.2,
+      -123.2,
+      -128.4
+    ],
+    "mean_validation": -124.93333333333334,
+    "selected": true
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "SAC",
+    "gamma": 0.99,
+    "lr": 0.001,
+    "validation": -129.7,
+    "decisions": 8192,
+    "steps": 160798,
+    "seconds": 6.369833293021657,
+    "avg_validation": -167.875,
+    "full_steps": 160798,
+    "full_seconds": 6.369833293021657,
+    "folder": "trials/MountainCar-v0/SAC/g0.99-lr0.001",
+    "folders": [
+      "trials/MountainCar-v0/SAC/g0.99-lr0.001",
+      "refits/MountainCar-v0/SAC/g0.99-lr0.001/n8192-offset20000",
+      "refits/MountainCar-v0/SAC/g0.99-lr0.001/n8192-offset40000"
+    ],
+    "scores": [
+      -129.7,
+      -123.2,
+      -129.7
+    ],
+    "mean_validation": -127.53333333333333,
+    "selected": false
+  }
+]
