@@ -36,7 +36,7 @@ python -m unittest -v
 python verify.py
 ```
 
-Run `python verify.py --replay` to reload all selected actors and compare 2,700 fresh evaluations with the recorded returns, steps and termination flags. The original CPU runs used macOS arm64. Floating-point differences across platforms can change greedy action choices. Timing is machine-dependent.
+Run `python verify.py --replay` to reproduce 540 finalist validation episodes, 2,700 held-out tests and the outcomes of all nine demonstration starts. The verifier checks the saved videos separately for frame count and visible content. The original CPU runs used macOS arm64. Floating-point differences across platforms can change greedy action choices. Timing is machine-dependent.
 
 ### Quick end-to-end check
 

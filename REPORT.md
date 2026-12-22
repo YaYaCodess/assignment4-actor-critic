@@ -28,7 +28,7 @@ Each selected configuration produced three actors. We tested each actor on the s
 
 **Training time** comes from one sequential CPU rerun per selected configuration. Full time compares methods at the same decision budget within a task. Checkpoint time measures the portion needed to reach the saved policy. We excluded validation, initialization, disk writes and recording. All nine reruns reproduced the original saved actor weights exactly.
 
-**Test duration** includes both native environment steps and unrendered milliseconds after reset. Different start states can change the path and its length. Processor load also changes milliseconds. The 2,700 episodes represent 27 trained policies and 100 starts per task, with starts reused for comparison. Three training seeds give limited evidence about the ranking on new runs.
+**Test duration** includes both native environment steps and unrendered milliseconds after reset. Different start states can change the path and its length. Processor load also changes milliseconds. The 2,700 episodes represent 27 trained policies and 100 starts per task, with starts reused for comparison. All three training seeds contributed to model selection through validation. The test starts were held out. These results describe the selected runs and give limited evidence about new training seeds.
 
 ---
 
@@ -52,7 +52,7 @@ SAC reached its selected checkpoint in the fewest interactions. Its full 32,768-
 
 ## Suitability of policy gradients
 
-The angle and angular velocity tell the agent which correction to make. Balancing extends the stream of positive rewards. Close to failure, the critic can assign different values to actions with similar immediate rewards. This makes a categorical actor a good fit. Still, the selected SAC run scored 500 at the first validation check and 258.6 at the second. Saving a validation checkpoint mattered.
+Pushing left or right earns the same immediate reward, but one direction can keep the pole upright longer. SAC estimates each action’s value directly with Q(s, a). PPO and A2C use a state-value critic V(s) to estimate whether a sampled action did better than expected. Both approaches can use the pole’s angle and angular velocity to learn corrective actions. Still, the selected SAC run scored 500 at the first validation check and 258.6 at the second. Saving a validation checkpoint mattered.
 
 ---
 
@@ -72,7 +72,7 @@ The angle and angular velocity tell the agent which correction to make. Balancin
 
 All three primary policies reached the target. A2C finished 2.02 steps sooner than PPO on average, a small difference beside the roughly 20-step spread within each policy. SAC had the tightest primary step distribution and the longest mean episode. The full budget was 16,384 decisions per agent.
 
-The primary result changes when we include the refits. PPO finished every trial and had the smallest between-seed SD of mean return, 3.78. The second A2C refit timed out on three starts. This brought A2C’s three-run mean below PPO’s.
+The primary result changes when we include the refits. PPO finished every trial and had the smallest between-seed SD of mean return, 3.78. The A2C refits averaged −97.32 and −117.57. Three timeouts contributed to the second refit’s lower return. Across all three seeds, PPO led A2C by 7.94 return points.
 
 ## Suitability of policy gradients
 
@@ -106,13 +106,13 @@ Pushing directly uphill often stalls the car. Building momentum requires pushing
 
 # Selecting the hyperparameters
 
-We ran all nine requested combinations of discount and learning rate for each task and algorithm. We added γ = 0.99 at all three rates to test a longer horizon. At γ = 0.90 a reward 20 decisions away carries about 12% of its value. At 0.99 it carries about 82%. The grid contains 108 trials.
+For every task and algorithm, we crossed the three requested discounts (0.5, 0.7, 0.9) with the three Adam learning rates (0.001, 0.0001, 0.00001). We added γ = 0.99 at all three rates to test a longer horizon. At γ = 0.90 a reward 20 decisions away carries about 12% of its value. At 0.99 it carries about 82%. The grid contains 108 trials.
 
 ![Validation results by discount and learning rate](results/charts/grid.png)
 
-We evaluated every quarter of the budget on ten fixed validation starts. Each cell shows the best checkpoint, taking the earliest on a tie. Tied configurations were ranked by the average of all four checks, then earlier checkpoint and grid order.
+We evaluated the greedy policy every quarter of the budget on ten fixed validation starts. Each cell shows the best checkpoint, taking the earliest on a tie. Tied configurations were ranked by the average of all four checks, then earlier checkpoint and grid order.
 
-We retrained the top two configurations per group with two additional seeds each at the original checkpoint length. These 36 refits changed some choices. For example, Acrobot PPO at γ = 0.7 initially beat 0.99 by 0.4 points, but one refit fell to −429.1. We selected 0.99 because its three-seed mean was −86.7 versus −199.6. The test starts played no role in selection.
+We retrained the top two configurations per group with two additional seeds each at the original checkpoint length. We chose the higher mean validation return over all three training seeds. These 36 refits changed some choices. For example, Acrobot PPO at γ = 0.7 initially beat 0.99 by 0.4 points, but one refit fell to −429.1. We selected 0.99 because its three-seed mean was −86.7 versus −199.6. The test starts played no role in selection.
 
 ---
 
@@ -140,7 +140,7 @@ Each entry below gives γ and the Adam learning rate. The original DDQN sweep us
 | Acrobot | 0.99 / 5e−4 | 0.99 / 1e−3 | 0.70 / 1e−3 | 0.70 / 1e−3 |
 | MountainCar | 0.99 / 1e−3 | 0.90 / 1e−3 | 0.99 / 1e−3 | 0.70 / 1e−3 |
 
-Only MountainCar A2C matched the follow-up pair exactly. Acrobot PPO and MountainCar A2C matched the original tied baseline. The grid did not include 5e−4, so neither comparison can rule out that rate. Seven of nine selections used 1e−3, the upper boundary of the search.
+Only MountainCar A2C matched the follow-up pair exactly. Acrobot PPO and MountainCar A2C matched the original tied baseline. The grid did not include 5e−4, so neither comparison can rule out that rate. Seven of nine selections used 1e−3, the upper boundary of the search. Only the two finalists per group were retrained, and larger rates remain untested.
 
 DDQN selects the next action with its online Q-network and evaluates it with a target network. A2C and PPO learn directly from current trajectories. SAC reuses experience but optimizes a stochastic policy with an entropy term. These differences change the gradients seen by Adam. Also, discounting once per 20-step push assigns a different weight to distant outcomes than discounting every native step.
 
@@ -152,21 +152,21 @@ Historical scores and settings come from the original DDQN sweep and matched epi
 
 ## Shared design
 
-Each policy maps scaled observations through two 64-unit tanh layers to two or three categorical logits. Training samples actions and evaluation takes the largest logit. Critics use separate parameters. We used Adam, orthogonal initialization, gradient norm clipping at 1 and eight synchronous environments. Each grid rate applies to both actor and critic optimizers.
+Each policy maps scaled observations through two 64-unit tanh layers to two or three categorical logits. Training samples actions and evaluation takes the largest logit. Critics use separate parameters. We used Adam, orthogonal initialization, gradient norm clipping at 1 and eight synchronous environments. The serial benchmark used one PyTorch CPU thread on macOS arm64. Each grid rate applies to both actor and critic optimizers.
 
 We sum rewards over each action hold and divide by the fixed repeat count for learning, even for a partial final hold. The discount applies once per decision. This defines a decision-level objective with a positive reward scaling. It differs from discounting every simulator step. All reported returns and lengths use the original unscaled simulator outputs. Every hold ends immediately at termination or truncation.
 
 ## A2C and PPO
 
-For a decision with reward r we compute the temporal-difference error δ = r + γ V(next) − V(current), omitting the next value at a true terminal. We bootstrap from the final observation on a time-limit truncation. Both kinds of episode boundary stop the advantage trace. Returns for critic regression use the original advantage plus the old value. Only the actor uses standardized advantages.
+For a decision with reward r we compute the temporal-difference error δ = r + γ V(next) − V(current), omitting the next value at a true terminal. We bootstrap from the final observation on a time-limit truncation. Both kinds of episode boundary stop the advantage trace. Within a rollout we compute [generalized advantage estimates](https://arxiv.org/abs/1506.02438) backwards using A(t) = δ(t) + γλ A(t+1), with zero continuation at boundaries and the rollout end. Returns for critic regression use the original advantage plus the old value. Only the actor uses standardized advantages.
 
 **A2C** takes one synchronous update on up to five decisions per environment. With trace parameter λ = 1, this gives a bootstrapped multi-step advantage. We minimize negative log probability times the detached advantage.
 
-**PPO** uses 32 decisions per environment, λ = 0.95 and four shuffled passes in minibatches of 64. For the chosen action, ρ is the new probability divided by the frozen rollout probability. The objective maximizes the smaller of ρA and clip(ρ, 0.8, 1.2)A. Both methods use half squared value error and an entropy bonus of 0.01.
+**PPO** uses 32 decisions per environment, λ = 0.95 and four shuffled passes in minibatches of 64. For the chosen action, ρ is the new probability divided by the frozen rollout probability. The [clipped PPO objective](https://arxiv.org/abs/1707.06347) maximizes the smaller of ρA and clip(ρ, 0.8, 1.2)A. Both methods use half squared value error and an entropy bonus of 0.01.
 
 ## Discrete SAC
 
-All tasks have discrete actions. We sum over actions exactly. The next-state soft value averages the smaller target critic output minus 0.05 log π under the current policy. Each critic regresses the sampled action value toward reward plus discounted soft value, with zero bootstrap on termination. The actor maximizes the same soft expectation with current critics held fixed.
+All tasks have discrete actions. Following [Christodoulou’s discrete SAC formulation](https://arxiv.org/abs/1910.07207), we sum over actions exactly. The next-state soft value averages the smaller target critic output minus 0.05 log π under the current policy. Each critic regresses the sampled action value toward reward plus discounted soft value, with zero bootstrap on termination. The actor maximizes the same soft expectation with current critics held fixed.
 
 We use two ReLU critics, a 50,000-transition replay buffer, 256 initial uniform actions, batches of 128 and one update per eight new decisions after warm-up. Each target critic moves 1% toward its current critic after each update.
 

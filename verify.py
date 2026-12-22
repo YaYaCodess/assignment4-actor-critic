@@ -18,6 +18,24 @@ def rows(root, name):
         return list(csv.DictReader(f))
 
 
+def check_finalist(root, candidate, base, replay):
+    """Reconstruct each three-seed score before checking which configuration won."""
+    env = candidate['env']
+    assert len(candidate['folders']) == len(candidate['scores']) == 3
+    assert candidate['mean_validation'] == mean(candidate['scores'])
+    for i, folder in enumerate(candidate['folders']):
+        actor, data = load_actor(root / folder)
+        cfg, best = data['config'], data['best']
+        assert all(cfg[k] == candidate[k] for k in ('env', 'method', 'gamma', 'lr'))
+        assert cfg['seed'] == base + 20000*i
+        assert best['decisions'] == candidate['decisions']
+        assert len(best['scores']) == 10
+        assert mean(best['scores']) == best['validation'] == candidate['scores'][i]
+        if replay:
+            val = evaluate(actor, env, base + 100000, 10)
+            assert [row['reward'] for row in val] == best['scores'], (env, folder, 'validation')
+
+
 def verify(root, replay):
     torch.set_num_threads(1)
     grid = rows(root, 'sweep')
@@ -37,7 +55,11 @@ def verify(root, replay):
 
             assert {(float(r['gamma']), float(r['lr'])) for r in group(grid)} == {
                 (g, lr) for g in GAMMAS for lr in RATES}
-            chosen, = [x for x in group(choices) if x['selected']]
+            finalists = group(choices)
+            assert len(finalists) == 2
+            for candidate in finalists:
+                check_finalist(root, candidate, base, replay)
+            chosen, = [x for x in finalists if x['selected']]
             assert chosen['mean_validation'] == max(mean(x['scores']) for x in group(choices))
             for i, folder in enumerate(chosen['folders']):
                 actor, data = load_actor(root / folder)
@@ -60,6 +82,11 @@ def verify(root, replay):
                             assert original[key] == str(new[key]), (env, method, i, original['seed'], key)
             demo, = group(demos)
             assert int(demo['seed']) == test+10000
+            if replay:
+                primary, _ = load_actor(root / chosen['folders'][0])
+                recorded = evaluate(primary, env, int(demo['seed']), 1)[0]
+                for field in ('steps', 'reward', 'terminated', 'truncated', 'success'):
+                    assert demo[field] == str(recorded[field]), (env, method, 'demo', field)
             with VideoFileClip(str(root / 'videos' / f'{env}-{method}.mp4'), audio=False) as clip:
                 assert abs(clip.duration * clip.fps - int(demo['steps']) - 1) < 1
                 assert clip.get_frame(clip.duration / 2).std() > 1
