@@ -1,0 +1,843 @@
+[
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 4096,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 5120,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 6144,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 7168,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 8192,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 9216,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 10240,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 11264,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 12288,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 13312,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 14336,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 15360,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 16384,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 17408,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 18432,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 19456,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 20480,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 21504,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 22528,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 23552,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 24576,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 25600,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 26624,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 27648,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 28672,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 29696,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 30720,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 31744,
+    "successes": null
+  },
+  {
+    "temperature": 0.001,
+    "scale": 80.0,
+    "steps": 32768,
+    "successes": 6,
+    "folder": "alpha0.001-energy80/32768"
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 4096,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 5120,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 6144,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 7168,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 8192,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 9216,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 10240,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 11264,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 12288,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 13312,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 14336,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 15360,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 16384,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 17408,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 18432,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 19456,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 20480,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 21504,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 22528,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 23552,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 24576,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 25600,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 26624,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 27648,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 28672,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 29696,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 30720,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 31744,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 32768,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 33792,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 34816,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 35840,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 36864,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 37888,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 38912,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 39936,
+    "successes": 0
+  },
+  {
+    "temperature": 0.001,
+    "scale": 160.0,
+    "steps": 40960,
+    "successes": 0
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 4096,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 5120,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 6144,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 7168,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 8192,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 9216,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 10240,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 11264,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 12288,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 13312,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 14336,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 15360,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 16384,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 17408,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 18432,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 19456,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 20480,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 21504,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 22528,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 23552,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 24576,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 25600,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 26624,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 27648,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 28672,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 29696,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 30720,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 31744,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 32768,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 33792,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 34816,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 35840,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 36864,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 37888,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 38912,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 39936,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 80.0,
+    "steps": 40960,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 4096,
+    "successes": 0
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 5120,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 6144,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 7168,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 8192,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 9216,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 10240,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 11264,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 12288,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 13312,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 14336,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 15360,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 16384,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 17408,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 18432,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 19456,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 20480,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 21504,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 22528,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 23552,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 24576,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 25600,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 26624,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 27648,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 28672,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 29696,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 30720,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 31744,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 32768,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 33792,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 34816,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 35840,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 36864,
+    "successes": null
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 37888,
+    "successes": 0
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 38912,
+    "successes": 0
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 39936,
+    "successes": 0
+  },
+  {
+    "temperature": 0.002,
+    "scale": 160.0,
+    "steps": 40960,
+    "successes": 0
+  }
+]

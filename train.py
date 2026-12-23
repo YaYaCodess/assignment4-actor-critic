@@ -19,7 +19,8 @@ GAMMAS = [0.5, 0.7, 0.9, 0.99]
 RATES = [1e-3, 1e-4, 1e-5]
 
 
-def fit(path, env, method, gamma, lr, smoke, seed_offset=0, fixed_end=None):
+def fit(path, env, method, gamma, lr, smoke, seed_offset=0, fixed_end=None, *,
+        decision_budget=None, select_final=False):
     """Screen quarterly or refit to an already selected decision count."""
     path.mkdir(parents=True, exist_ok=True)
     record = path / 'history.json'
@@ -27,13 +28,18 @@ def fit(path, env, method, gamma, lr, smoke, seed_offset=0, fixed_end=None):
     repeat, budget, seed, _ = TASKS[env]
     if smoke:
         budget = 512
+    if decision_budget is not None:
+        if decision_budget < 32 or decision_budget % 32:
+            raise ValueError('Use a budget divisible by 32 for four checks with eight collectors.')
+        budget = decision_budget
     validation_seed = seed + 100000
     seed += seed_offset
     torch.manual_seed(seed)
     if record.exists() and (path / 'actor.pt').exists():
         data = json.loads(record.read_text())
         cfg = data['config']
-        if (cfg['repeat'], cfg['budget'], cfg['seed']) != (repeat, budget, seed):
+        if ((cfg['repeat'], cfg['budget'], cfg['seed']) != (repeat, budget, seed)
+                or cfg.get('select_final', False) != select_final):
             raise ValueError(f'Incompatible cached run at {path}. Use a fresh --out directory.')
         return data
     batch = Collectors(env, seed)
@@ -44,6 +50,8 @@ def fit(path, env, method, gamma, lr, smoke, seed_offset=0, fixed_end=None):
         agent = ActorCritic(method, *dims, lr, gamma)
     config = dict(env=env, method=method, gamma=gamma, lr=lr, seed=seed, repeat=repeat,
                   budget=budget, dims=dims, smoke=smoke)
+    if select_final:
+        config['select_final'] = True
     history = []
     best = None
     elapsed = decisions = 0
@@ -63,7 +71,7 @@ def fit(path, env, method, gamma, lr, smoke, seed_offset=0, fixed_end=None):
             row = dict(decisions=decisions, steps=batch.steps, seconds=elapsed,
                        episodes=len(batch.episodes), validation=float(np.mean(scores)), scores=scores)
             history.append(row)
-            if best is None or row['validation'] > best['validation']:
+            if select_final or best is None or row['validation'] > best['validation']:
                 best = row
                 torch.save(agent.actor.state_dict(), path / 'actor.pt')
             if fixed_end is not None:

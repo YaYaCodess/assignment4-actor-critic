@@ -20,13 +20,14 @@ def load_actor(folder):
     return actor.eval(), data
 
 
-def record(actor, env, seed, video_dir, method):
+def record(actor, env, seed, video_dir, method, *, sample_actions=False):
     # Record RGB arrays headlessly, without launching a desktop window.
     os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
     os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
     video_dir.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=video_dir) as tmp:
-        row = evaluate(actor, env, seed, 1, Path(tmp) / 'video')[0]
+        row = evaluate(actor, env, seed, 1, Path(tmp) / 'video',
+                       sample_actions=sample_actions)[0]
         movie, = Path(tmp).glob('video/*.mp4')
         movie.replace(video_dir / f'{env}-{method}.mp4')
     del row['duration_ms']

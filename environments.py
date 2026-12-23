@@ -83,7 +83,7 @@ class Collectors:
 
 
 @torch.inference_mode()
-def evaluate(actor, name, first_seed, n, video=None):
+def evaluate(actor, name, first_seed, n, video=None, *, sample_actions=False):
     env = gym.make(name, render_mode='rgb_array' if video else None)
     if video:
         env = gym.wrappers.RecordVideo(env, video_folder=str(video), episode_trigger=lambda i: i == 0,
@@ -91,18 +91,25 @@ def evaluate(actor, name, first_seed, n, video=None):
     rows = []
     try:
         for i in range(n):
-            x, _ = env.reset(seed=first_seed+i)
+            seed = first_seed + i
+            x, _ = env.reset(seed=seed)
+            if sample_actions:
+                action_rng = torch.Generator().manual_seed(seed)
             score = steps = 0
             start = perf_counter()
             while True:
-                a = actor(torch.from_numpy(features(name, x))).argmax().item()
+                logits = actor(torch.from_numpy(features(name, x)))
+                if sample_actions:
+                    a = torch.multinomial(logits.softmax(-1), 1, generator=action_rng).item()
+                else:
+                    a = logits.argmax().item()
                 x, reward, count, term, trunc = advance(env, a, TASKS[name][0])
                 steps += count
                 score += reward
                 if term or trunc:
                     break
             elapsed = perf_counter() - start
-            rows.append(dict(episode=i+1, seed=first_seed+i, reward=score, steps=steps,
+            rows.append(dict(episode=i+1, seed=seed, reward=score, steps=steps,
                              duration_ms=1000 * elapsed, terminated=term, truncated=trunc,
                              success=success(name, term, trunc)))
     finally:

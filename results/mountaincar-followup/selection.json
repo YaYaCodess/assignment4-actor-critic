@@ -1,0 +1,8 @@
+{
+  "action_rule": "sampled",
+  "temperature": 0.001,
+  "scale": 80.0,
+  "steps": 32768,
+  "successes": 6,
+  "folder": "alpha0.001-energy80/32768"
+}

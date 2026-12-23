@@ -28,6 +28,10 @@ MountainCar primary success counts were PPO 100/100, A2C 51/100, SAC 0/100. Acro
 
 Also see the [CartPole](results/charts/CartPole-v1.png) and [Acrobot](results/charts/Acrobot-v1.png) duration figures and the [validation grid](results/charts/grid.png).
 
+### MountainCar low-success follow-up
+
+On a fresh common 100-start test, the unshaped PPO and A2C reference policies scored 0/100 each and the shaped SAC checkpoint scored 2/100. The [follow-up notes](MOUNTAINCAR_FOLLOWUP.md) document the training-only shaping, checkpoint selection and three videos.
+
 ## Run it locally
 
 Use Python 3.12. The included results and videos can be viewed without installing anything. The commands below use a POSIX shell. On Windows, activate the virtual environment with `.venv\Scripts\Activate.ps1`.

@@ -38,13 +38,20 @@ def trajectory(actor, row):
     os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
     env = gym.make(name, render_mode='rgb_array')
     try:
-        obs, _ = env.reset(seed=int(row['seed']))
+        seed = int(row['seed'])
+        obs, _ = env.reset(seed=seed)
+        sampled = row.get('action_rule') == 'sampled'
+        action_rng = torch.Generator().manual_seed(seed) if sampled else None
         states = [obs]
         yield obs, Image.fromarray(env.render())
         score = 0
         while True:
             if (len(states)-1) % TASKS[name][0] == 0:
-                action = actor(torch.from_numpy(features(name, obs))).argmax().item()
+                logits = actor(torch.from_numpy(features(name, obs)))
+                if sampled:
+                    action = torch.multinomial(logits.softmax(-1), 1, generator=action_rng).item()
+                else:
+                    action = logits.argmax().item()
             obs, reward, term, trunc, _ = env.step(action)
             score += reward
             states.append(obs)
