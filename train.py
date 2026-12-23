@@ -23,8 +23,6 @@ def fit(path, env, method, gamma, lr, smoke, seed_offset=0, fixed_end=None):
     """Screen quarterly or refit to an already selected decision count."""
     path.mkdir(parents=True, exist_ok=True)
     record = path / 'history.json'
-    if record.exists() and (path / 'actor.pt').exists():
-        return json.loads(record.read_text())
     torch.set_num_threads(1)
     repeat, budget, seed, _ = TASKS[env]
     if smoke:
@@ -32,6 +30,12 @@ def fit(path, env, method, gamma, lr, smoke, seed_offset=0, fixed_end=None):
     validation_seed = seed + 100000
     seed += seed_offset
     torch.manual_seed(seed)
+    if record.exists() and (path / 'actor.pt').exists():
+        data = json.loads(record.read_text())
+        cfg = data['config']
+        if (cfg['repeat'], cfg['budget'], cfg['seed']) != (repeat, budget, seed):
+            raise ValueError(f'Incompatible cached run at {path}. Use a fresh --out directory.')
+        return data
     batch = Collectors(env, seed)
     dims = (batch.states.shape[1], int(batch.actions))
     if method == 'SAC':

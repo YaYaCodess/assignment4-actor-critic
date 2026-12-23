@@ -4,7 +4,7 @@
 
 Feras Ashraf and Yahia Ayman
 
-PPO gave the highest mean return across three training seeds on Acrobot and MountainCar. SAC led CartPole by 2.73 return points over PPO, a small gap compared with the spread across runs. A2C trained fastest at equal decision budgets in all three tasks.
+PPO led Acrobot across three training seeds. SAC led CartPole by 2.73 points over PPO, a small gap compared with variation across runs. MountainCar had 400 successes across 900 tests. A2C trained fastest at equal decision budgets in all three tasks.
 
 ## What changed when we trained again?
 
@@ -18,9 +18,9 @@ Each selected configuration produced three actors. We tested each actor on the s
 | Acrobot | PPO | −93.80 | −99.13 | −89.92 | −94.28 ± 3.78 | 300 |
 | Acrobot | A2C | −91.78 | −97.32 | −117.57 | −102.22 ± 11.08 | 297 |
 | Acrobot | SAC | −99.81 | −101.93 | −125.79 | −109.18 ± 11.78 | 300 |
-| MountainCar | PPO | −115.86 | −134.58 | −121.76 | −124.07 ± 7.81 | 300 |
-| MountainCar | A2C | −164.71 | −130.90 | −160.43 | −152.01 ± 15.03 | 185 |
-| MountainCar | SAC | −131.32 | −130.47 | −133.52 | −131.77 ± 1.29 | 300 |
+| MountainCar | PPO | −134.87 | −151.67 | −134.46 | −140.33 ± 8.02 | 281 |
+| MountainCar | A2C | −167.26 | −165.02 | −200.00 | −177.43 ± 15.99 | 119 |
+| MountainCar | SAC | −200.00 | −200.00 | −200.00 | −200.00 ± 0.00 | 0 |
 
 ## How to read the results
 
@@ -82,25 +82,25 @@ A useful torque can initially move the tip away from the target while building e
 
 # MountainCar-v0
 
-**PPO was fastest to the flag on average. SAC’s mean changed least across training seeds.** Every native step costs one point. The episode ends at the goal or at 200 steps. We counted only a goal termination as success, including a goal on the last step.
+**Primary success counts were PPO 100/100, A2C 51/100, SAC 0/100.** We trained from scratch with a new action choice every simulator step and the native −1 reward per step. Each episode ends at the goal or after 200 steps. A goal termination on the last step counts as success.
 
 | Agent | Full training | To checkpoint | Steps to checkpoint | Test steps | Test ms | Success |
 |---|---:|---:|---:|---:|---:|---:|
-| PPO | 1.46 s | 1.46 s | 157,033 | 115.86 ± 10.43 | 0.85 ± 0.08 | 100/100 |
-| A2C | 1.27 s | 1.27 s | 161,203 | 164.71 ± 37.46 | 1.13 ± 0.25 | 48/100 |
-| SAC | 2.61 s | 2.61 s | 160,864 | 131.32 ± 32.30 | 0.91 ± 0.22 | 100/100 |
+| PPO | 11.87 s | 8.84 s | 122,880 | 134.87 ± 30.19 | 4.34 ± 1.11 | 100/100 |
+| A2C | 6.77 s | 5.07 s | 122,880 | 167.26 ± 32.30 | 5.39 ± 1.29 | 51/100 |
+| SAC | 49.56 s | 13.49 s | 40,960 | 200.00 ± 0.00 | 6.71 ± 4.22 | 0/100 |
 
 ![MountainCar test steps and elapsed times](results/charts/MountainCar-v0.png)
 
 ## Performance and stability
 
-All three selections used the full 8,192 decisions. PPO needed 15.46 fewer steps than SAC on average for the primary actor. SAC’s individual episodes varied more, yet its three mean returns were within 3.05 points of each other. Both reached the flag on all 300 starts across training seeds.
+Each trial trained for 163,840 steps. 7 of 36 trials improved on −200 at a validation check. The three-seed success counts were PPO 281/300 · A2C 119/300 · SAC 0/300. A2C varied from 51 to 68 to 0 successes across seeds. SAC’s flat 200-step curve represents consistent failure.
 
-The A2C video shows a successful 118-step episode. The figure shows 52 timeouts for that same policy. Including timeouts prevents the average from favoring an agent that only succeeds from easier starts.
+We replayed the same tests to check how far the cars got. Mean maximum positions for the primary actors were PPO +0.530, A2C +0.103, SAC −0.468. The flag is at +0.500. The A2C demo chose right for 47 steps, coast for 23, left for 13 and right for 48. The policy recomputed every action. SAC chose coast on all 200 demo steps. We kept all timeouts in the results.
 
 ## Suitability of policy gradients
 
-Pushing directly uphill often stalls the car. Building momentum requires pushing away from the goal first. When every trajectory times out, their undiscounted totals are identical and the actor has little information about better actions. We held actions for up to 20 steps to explore sustained pushes. PPO and SAC worked well under this constraint. The results do not establish how they would perform with a fresh decision every step.
+The car needs to build momentum before climbing. Most exploratory episodes supplied the same −1 reward at every step. Early finishes across the sweep were rare for PPO (714/9,906), A2C (678/9,928) and SAC (0/9,792). A successful sequence can provide a useful advantage signal, but the learned behavior varied across settings. Only 5 of 12 PPO settings and 2 of 12 A2C settings ever beat −200 at validation.
 
 ---
 
@@ -124,11 +124,11 @@ The earlier assignment reported two DDQN experiments. The original sweep selecte
 |---|---:|---:|---:|---:|---:|
 | CartPole | 22.14 | 500.00 | 500.00 | 500.00 | 500.00 |
 | Acrobot | −500.00 | −135.32 | −93.80 | −91.78 | −99.81 |
-| MountainCar | −200.00 | −115.26 | −115.86 | −164.71 | −131.32 |
+| MountainCar | −200.00 | −115.26 | −134.87 | −167.26 | −200.00 |
 
 Each entry is a single checkpoint’s mean native return over 100 tests. The primary actors used the same test seed ranges as the DDQN follow-up. Training methods, Gymnasium versions, decision intervals and budgets differed. This historical comparison cannot isolate an algorithm effect.
 
-**CartPole** reached the same ceiling for all primary actors and the follow-up DDQN. **Acrobot** favored the primary actors by 35.51 to 43.54 return points over the follow-up. **MountainCar** favored the follow-up DDQN over PPO by just 0.60 steps on average. DDQN chose an action every test step while our actors committed to longer pushes. That difference alone could affect the finishing time.
+**CartPole** reached the same ceiling for all primary actors and the follow-up DDQN. **Acrobot** favored the primary actors by 35.51 to 43.54 points. **MountainCar** favored the DDQN follow-up by 19.61 points over the best primary actor. Its exploration held random actions for up to 30 steps during training. Here the policy chose afresh every step.
 
 ## Did the best settings match?
 
@@ -138,11 +138,11 @@ Each entry below gives γ and the Adam learning rate. The original DDQN sweep us
 |---|---|---|---|---|
 | CartPole | 0.99 / 1e−3 | 0.70 / 1e−4 | 0.99 / 1e−5 | 0.50 / 1e−3 |
 | Acrobot | 0.99 / 5e−4 | 0.99 / 1e−3 | 0.70 / 1e−3 | 0.70 / 1e−3 |
-| MountainCar | 0.99 / 1e−3 | 0.90 / 1e−3 | 0.99 / 1e−3 | 0.70 / 1e−3 |
+| MountainCar | 0.99 / 1e−3 | 0.50 / 1e−3 | 0.50 / 1e−3 | 0.50 / 1e−3 |
 
-Only MountainCar A2C matched the follow-up pair exactly. Acrobot PPO and MountainCar A2C matched the original tied baseline. The grid did not include 5e−4, so neither comparison can rule out that rate. Seven of nine selections used 1e−3, the upper boundary of the search. Only the two finalists per group were retrained, and larger rates remain untested.
+No selected pair matched the DDQN follow-up. Acrobot PPO matched the original tied baseline. On MountainCar, every setting for SAC tied at −200. The selected 0.50 and 1e−3 reflect grid order for those ties. We did not test the 5e−4 learning rate used in the Acrobot follow-up.
 
-DDQN selects the next action with its online Q-network and evaluates it with a target network. A2C and PPO learn directly from current trajectories. SAC reuses experience but optimizes a stochastic policy with an entropy term. These differences change the gradients seen by Adam. Also, discounting once per 20-step push assigns a different weight to distant outcomes than discounting every native step.
+DDQN selects the next action with its online Q-network and evaluates it with a target network. A2C and PPO learn directly from current trajectories. SAC reuses experience but optimizes a stochastic policy with an entropy term. These differences change the gradients seen by Adam. In Acrobot, discounting once per four-step torque also changes the effective horizon compared with DDQN.
 
 Historical scores and settings come from the original DDQN sweep and matched episode-100 results in our CMPS458 Assignment 3 report. All policy-gradient results come from the new experiment.
 
@@ -154,7 +154,7 @@ Historical scores and settings come from the original DDQN sweep and matched epi
 
 Each policy maps scaled observations through two 64-unit tanh layers to two or three categorical logits. Training samples actions and evaluation takes the largest logit. Critics use separate parameters. We used Adam, orthogonal initialization, gradient norm clipping at 1 and eight synchronous environments. The serial benchmark used one PyTorch CPU thread on macOS arm64. Each grid rate applies to both actor and critic optimizers.
 
-We sum rewards over each action hold and divide by the fixed repeat count for learning, even for a partial final hold. The discount applies once per decision. This defines a decision-level objective with a positive reward scaling. It differs from discounting every simulator step. All reported returns and lengths use the original unscaled simulator outputs. Every hold ends immediately at termination or truncation.
+CartPole and MountainCar choose every step. Acrobot holds torque for up to four steps. We sum rewards over each action hold and divide by the fixed repeat count for learning, even for a partial final hold. The discount applies once per decision. This defines a decision-level objective with a positive reward scaling. It differs from discounting every simulator step. All reported returns and lengths use the original unscaled simulator outputs. Every hold ends immediately at termination or truncation.
 
 ## A2C and PPO
 

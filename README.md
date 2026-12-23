@@ -14,15 +14,15 @@ Higher native return is better in each row. Values average the three training se
 | --- | ---: | ---: | ---: | --- |
 | CartPole-v1 | 396.97 | 214.52 | 399.70 | [PPO](results/videos/CartPole-v1-PPO.mp4) · [A2C](results/videos/CartPole-v1-A2C.mp4) · [SAC](results/videos/CartPole-v1-SAC.mp4) |
 | Acrobot-v1 | −94.28 | −102.22 | −109.18 | [PPO](results/videos/Acrobot-v1-PPO.mp4) · [A2C](results/videos/Acrobot-v1-A2C.mp4) · [SAC](results/videos/Acrobot-v1-SAC.mp4) |
-| MountainCar-v0 | −124.07 | −152.01 | −131.77 | [PPO](results/videos/MountainCar-v0-PPO.mp4) · [A2C](results/videos/MountainCar-v0-A2C.mp4) · [SAC](results/videos/MountainCar-v0-SAC.mp4) |
+| MountainCar-v0 | −140.33 | −177.43 | −200.00 | [PPO](results/videos/MountainCar-v0-PPO.mp4) · [A2C](results/videos/MountainCar-v0-A2C.mp4) · [SAC](results/videos/MountainCar-v0-SAC.mp4) |
 
 ### Reading the videos
 
 Each clip shows the running state and holds the final outcome for three seconds. The bottom counter gives the same actor’s success count on held-out starts. For Acrobot, watch the pink free tip cross the orange line. The goal requires a height strictly greater than +1. The original [Gymnasium RecordVideo files](results/recordings/) are also available.
 
-Compare [A2C reaching the flag in 118 steps](results/videos/MountainCar-v0-A2C.mp4) with [the same policy timing out on test 8](results/videos/MountainCar-v0-A2C-timeout.mp4). The timeout is an existing test with seed 8008049, counted once in the results.
+MountainCar uses a fresh decision every simulator step during training, validation, tests and demonstrations. The [additional A2C test replay](results/videos/MountainCar-v0-A2C-timeout.mp4) is the first timeout among the same 100 test starts and adds no extra test.
 
-MountainCar illustrates why we recorded every test outcome. The A2C video shows a successful climb. That same checkpoint timed out on 52 of the 100 test starts.
+MountainCar primary success counts were PPO 100/100, A2C 51/100, SAC 0/100. Across the three training seeds, the counts were PPO 281/300 · A2C 119/300 · SAC 0/300. All validation settings tied for SAC, so their chosen parameters reflect the tie-break. We separately measured peak positions after selection.
 
 ![MountainCar held-out steps and test durations](results/charts/MountainCar-v0.png)
 
@@ -62,6 +62,7 @@ python train.py --out rerun --workers 4
 python select_models.py --out rerun --workers 4
 python evaluate.py --out rerun
 python benchmark.py --out rerun
+python mountaincar_diagnostics.py --out rerun
 python charts.py --out rerun --mode local
 python verify.py --out rerun --replay
 ```
@@ -76,7 +77,7 @@ The chart script generates W&B custom line panels and Matplotlib figures from th
 | --- | ---: | ---: | ---: | ---: |
 | CartPole-v1 | 1 | 32,768 | 42 | 4,000,042 |
 | Acrobot-v1 | 4 | 16,384 | 7,042 | 4,007,042 |
-| MountainCar-v0 | 20 | 8,192 | 8,042 | 8,008,042 |
+| MountainCar-v0 | 1 | 163,840 | 8,042 | 8,008,042 |
 
 - Eight collectors get consecutive initial seeds. Refits offset these by 20,000 and 40,000. The ten validation starts begin at the original seed plus 100,000. The 100 test starts are consecutive. Demonstrations use the first test seed plus 10,000.
 - The grid crosses discounts 0.5, 0.7, 0.9 and 0.99 with Adam rates 0.001, 0.0001 and 0.00001. Checkpoints are ranked on greedy validation return every quarter of the budget. The two best settings per group are retrained twice at their chosen lengths. Their three-seed mean validation returns determine the winner. Ties preserve the screening order.
@@ -91,6 +92,7 @@ The chart script generates W&B custom line panels and Matplotlib figures from th
 | [environments.py](environments.py) | Gymnasium collectors, observation transforms, success rules and RecordVideo |
 | [train.py](train.py) and [select_models.py](select_models.py) | Grid, validation, repeated fits and selection |
 | [evaluate.py](evaluate.py) and [benchmark.py](benchmark.py) | Checkpoint evaluation, demonstrations and serial timings |
+| [mountaincar_diagnostics.py](mountaincar_diagnostics.py) | Maximum position and action changes on the [same 900 MountainCar tests](results/mountaincar_paths.csv), measured after selection |
 | [video_results.py](video_results.py) | Renders each frame and its measurements together from the same simulator state. Run `python video_results.py` to rebuild the clips. |
 | [charts.py](charts.py) | W&B panels, figures and logging |
 | [test_project.py](test_project.py) and [verify.py](verify.py) | Unit tests, integrity checks and replay |

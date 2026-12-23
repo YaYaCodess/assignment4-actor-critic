@@ -143,8 +143,10 @@ def build(root, mode):
     (folder / 'wandb-panels.json').write_text(json.dumps(export))
     if mode != 'local':
         with wandb.init(project='cmps458-assignment4', mode=mode, dir=str(root.resolve()),
-                        name='smoke' if plan['smoke'] else 'actor-critic-grid',
-                        config=plan, settings=wandb.Settings(disable_git=True, disable_code=True)) as run:
+                        name='smoke' if plan['smoke'] else 'native-mountaincar-grid',
+                        config={**plan, 'action_repeat': {k: v[0] for k, v in TASKS.items()},
+                                'decision_budget': {k: 512 if plan['smoke'] else v[1] for k, v in TASKS.items()}},
+                        settings=wandb.Settings(disable_git=True, disable_code=True)) as run:
             run.log(charts)
             run.log({p.stem: wandb.Image(str(p)) for p in folder.glob('*.png')})
             for label, rows in [('sweep', sweep), ('results', summary)]:

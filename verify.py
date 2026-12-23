@@ -28,6 +28,7 @@ def check_finalist(root, candidate, base, replay):
         cfg, best = data['config'], data['best']
         assert all(cfg[k] == candidate[k] for k in ('env', 'method', 'gamma', 'lr'))
         assert cfg['seed'] == base + 20000*i
+        assert cfg['repeat'] == TASKS[env][0] and cfg['budget'] == TASKS[env][1]
         assert best['decisions'] == candidate['decisions']
         assert len(best['scores']) == 10
         assert mean(best['scores']) == best['validation'] == candidate['scores'][i]
@@ -48,13 +49,20 @@ def verify(root, replay):
     panels = json.loads((root / 'charts/wandb-panels.json').read_text())
     assert len(panels) == 15
     for env in TASKS:
-        _, _, base, test = TASKS[env]
+        repeat, budget, base, test = TASKS[env]
         for method in METHODS:
             def group(data):
                 return [r for r in data if r['env'] == env and r['method'] == method]
 
             assert {(float(r['gamma']), float(r['lr'])) for r in group(grid)} == {
                 (g, lr) for g in GAMMAS for lr in RATES}
+            for trial in group(grid):
+                data = json.loads((root / trial['folder'] / 'history.json').read_text())
+                cfg = data['config']
+                assert (cfg['repeat'], cfg['budget']) == (repeat, budget)
+                assert data['history'][-1]['decisions'] == budget
+                if repeat == 1:
+                    assert all(r['steps'] == r['decisions'] for r in data['history'])
             finalists = group(choices)
             assert len(finalists) == 2
             for candidate in finalists:

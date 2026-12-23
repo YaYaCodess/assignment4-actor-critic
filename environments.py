@@ -9,7 +9,7 @@ import torch
 TASKS = {
     'CartPole-v1': (1, 32768, 42, 4000042),
     'Acrobot-v1': (4, 16384, 7042, 4007042),
-    'MountainCar-v0': (20, 8192, 8042, 8008042),
+    'MountainCar-v0': (1, 163840, 8042, 8008042),
 }
 
 

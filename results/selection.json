@@ -316,155 +316,155 @@
     "method": "PPO",
     "gamma": 0.5,
     "lr": 0.001,
-    "validation": -106.4,
-    "decisions": 8192,
-    "steps": 157731,
-    "seconds": 1.8531067090225406,
-    "avg_validation": -149.275,
-    "full_steps": 157731,
-    "full_seconds": 1.8531067090225406,
+    "validation": -125.9,
+    "decisions": 122880,
+    "steps": 122880,
+    "seconds": 19.294652584008873,
+    "avg_validation": -181.475,
+    "full_steps": 163840,
+    "full_seconds": 30.30346487503266,
     "folder": "trials/MountainCar-v0/PPO/g0.5-lr0.001",
     "folders": [
       "trials/MountainCar-v0/PPO/g0.5-lr0.001",
-      "refits/MountainCar-v0/PPO/g0.5-lr0.001/n8192-offset20000",
-      "refits/MountainCar-v0/PPO/g0.5-lr0.001/n8192-offset40000"
+      "refits/MountainCar-v0/PPO/g0.5-lr0.001/n122880-offset20000",
+      "refits/MountainCar-v0/PPO/g0.5-lr0.001/n122880-offset40000"
     ],
     "scores": [
-      -106.4,
-      -134.8,
-      -140.4
+      -125.9,
+      -138.8,
+      -151.0
     ],
-    "mean_validation": -127.2,
-    "selected": false
+    "mean_validation": -138.56666666666666,
+    "selected": true
   },
   {
     "env": "MountainCar-v0",
     "method": "PPO",
-    "gamma": 0.9,
-    "lr": 0.001,
-    "validation": -110.0,
-    "decisions": 8192,
-    "steps": 157033,
-    "seconds": 3.74239516799571,
-    "avg_validation": -134.575,
-    "full_steps": 157033,
-    "full_seconds": 3.74239516799571,
-    "folder": "trials/MountainCar-v0/PPO/g0.9-lr0.001",
+    "gamma": 0.5,
+    "lr": 0.0001,
+    "validation": -143.7,
+    "decisions": 122880,
+    "steps": 122880,
+    "seconds": 28.687214998935815,
+    "avg_validation": -161.25,
+    "full_steps": 163840,
+    "full_seconds": 38.33821574889589,
+    "folder": "trials/MountainCar-v0/PPO/g0.5-lr0.0001",
     "folders": [
-      "trials/MountainCar-v0/PPO/g0.9-lr0.001",
-      "refits/MountainCar-v0/PPO/g0.9-lr0.001/n8192-offset20000",
-      "refits/MountainCar-v0/PPO/g0.9-lr0.001/n8192-offset40000"
+      "trials/MountainCar-v0/PPO/g0.5-lr0.0001",
+      "refits/MountainCar-v0/PPO/g0.5-lr0.0001/n122880-offset20000",
+      "refits/MountainCar-v0/PPO/g0.5-lr0.0001/n122880-offset40000"
     ],
     "scores": [
-      -110.0,
-      -128.7,
-      -111.7
+      -143.7,
+      -153.5,
+      -155.6
     ],
-    "mean_validation": -116.8,
-    "selected": true
-  },
-  {
-    "env": "MountainCar-v0",
-    "method": "A2C",
-    "gamma": 0.99,
-    "lr": 0.001,
-    "validation": -165.3,
-    "decisions": 8192,
-    "steps": 161203,
-    "seconds": 3.1715127080096863,
-    "avg_validation": -191.325,
-    "full_steps": 161203,
-    "full_seconds": 3.1715127080096863,
-    "folder": "trials/MountainCar-v0/A2C/g0.99-lr0.001",
-    "folders": [
-      "trials/MountainCar-v0/A2C/g0.99-lr0.001",
-      "refits/MountainCar-v0/A2C/g0.99-lr0.001/n8192-offset20000",
-      "refits/MountainCar-v0/A2C/g0.99-lr0.001/n8192-offset40000"
-    ],
-    "scores": [
-      -165.3,
-      -143.8,
-      -165.2
-    ],
-    "mean_validation": -158.1,
-    "selected": true
-  },
-  {
-    "env": "MountainCar-v0",
-    "method": "A2C",
-    "gamma": 0.99,
-    "lr": 1e-05,
-    "validation": -170.1,
-    "decisions": 6144,
-    "steps": 122286,
-    "seconds": 2.7941732089966536,
-    "avg_validation": -186.5,
-    "full_steps": 163080,
-    "full_seconds": 3.6647591670043766,
-    "folder": "trials/MountainCar-v0/A2C/g0.99-lr1e-05",
-    "folders": [
-      "trials/MountainCar-v0/A2C/g0.99-lr1e-05",
-      "refits/MountainCar-v0/A2C/g0.99-lr1e-05/n6144-offset20000",
-      "refits/MountainCar-v0/A2C/g0.99-lr1e-05/n6144-offset40000"
-    ],
-    "scores": [
-      -170.1,
-      -153.8,
-      -164.5
-    ],
-    "mean_validation": -162.8,
+    "mean_validation": -150.93333333333334,
     "selected": false
   },
   {
     "env": "MountainCar-v0",
-    "method": "SAC",
+    "method": "A2C",
     "gamma": 0.7,
     "lr": 0.001,
-    "validation": -123.2,
-    "decisions": 8192,
-    "steps": 160864,
-    "seconds": 3.393595458997879,
-    "avg_validation": -167.675,
-    "full_steps": 160864,
-    "full_seconds": 3.393595458997879,
-    "folder": "trials/MountainCar-v0/SAC/g0.7-lr0.001",
+    "validation": -151.2,
+    "decisions": 163840,
+    "steps": 163840,
+    "seconds": 21.005696499953046,
+    "avg_validation": -174.55,
+    "full_steps": 163840,
+    "full_seconds": 21.005696499953046,
+    "folder": "trials/MountainCar-v0/A2C/g0.7-lr0.001",
     "folders": [
-      "trials/MountainCar-v0/SAC/g0.7-lr0.001",
-      "refits/MountainCar-v0/SAC/g0.7-lr0.001/n8192-offset20000",
-      "refits/MountainCar-v0/SAC/g0.7-lr0.001/n8192-offset40000"
+      "trials/MountainCar-v0/A2C/g0.7-lr0.001",
+      "refits/MountainCar-v0/A2C/g0.7-lr0.001/n163840-offset20000",
+      "refits/MountainCar-v0/A2C/g0.7-lr0.001/n163840-offset40000"
     ],
     "scores": [
-      -123.2,
-      -123.2,
-      -128.4
+      -151.2,
+      -200.0,
+      -182.5
     ],
-    "mean_validation": -124.93333333333334,
+    "mean_validation": -177.9,
+    "selected": false
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "A2C",
+    "gamma": 0.5,
+    "lr": 0.001,
+    "validation": -169.7,
+    "decisions": 122880,
+    "steps": 122880,
+    "seconds": 16.48290404205909,
+    "avg_validation": -186.425,
+    "full_steps": 163840,
+    "full_seconds": 22.790674292074982,
+    "folder": "trials/MountainCar-v0/A2C/g0.5-lr0.001",
+    "folders": [
+      "trials/MountainCar-v0/A2C/g0.5-lr0.001",
+      "refits/MountainCar-v0/A2C/g0.5-lr0.001/n122880-offset20000",
+      "refits/MountainCar-v0/A2C/g0.5-lr0.001/n122880-offset40000"
+    ],
+    "scores": [
+      -169.7,
+      -159.0,
+      -200.0
+    ],
+    "mean_validation": -176.23333333333332,
     "selected": true
   },
   {
     "env": "MountainCar-v0",
     "method": "SAC",
-    "gamma": 0.99,
+    "gamma": 0.5,
     "lr": 0.001,
-    "validation": -129.7,
-    "decisions": 8192,
-    "steps": 160798,
-    "seconds": 6.369833293021657,
-    "avg_validation": -167.875,
-    "full_steps": 160798,
-    "full_seconds": 6.369833293021657,
-    "folder": "trials/MountainCar-v0/SAC/g0.99-lr0.001",
+    "validation": -200.0,
+    "decisions": 40960,
+    "steps": 40960,
+    "seconds": 22.503447041963227,
+    "avg_validation": -200.0,
+    "full_steps": 163840,
+    "full_seconds": 54.48228445794666,
+    "folder": "trials/MountainCar-v0/SAC/g0.5-lr0.001",
     "folders": [
-      "trials/MountainCar-v0/SAC/g0.99-lr0.001",
-      "refits/MountainCar-v0/SAC/g0.99-lr0.001/n8192-offset20000",
-      "refits/MountainCar-v0/SAC/g0.99-lr0.001/n8192-offset40000"
+      "trials/MountainCar-v0/SAC/g0.5-lr0.001",
+      "refits/MountainCar-v0/SAC/g0.5-lr0.001/n40960-offset20000",
+      "refits/MountainCar-v0/SAC/g0.5-lr0.001/n40960-offset40000"
     ],
     "scores": [
-      -129.7,
-      -123.2,
-      -129.7
+      -200.0,
+      -200.0,
+      -200.0
     ],
-    "mean_validation": -127.53333333333333,
+    "mean_validation": -200.0,
+    "selected": true
+  },
+  {
+    "env": "MountainCar-v0",
+    "method": "SAC",
+    "gamma": 0.5,
+    "lr": 0.0001,
+    "validation": -200.0,
+    "decisions": 40960,
+    "steps": 40960,
+    "seconds": 18.801242291985545,
+    "avg_validation": -200.0,
+    "full_steps": 163840,
+    "full_seconds": 71.7259467500262,
+    "folder": "trials/MountainCar-v0/SAC/g0.5-lr0.0001",
+    "folders": [
+      "trials/MountainCar-v0/SAC/g0.5-lr0.0001",
+      "refits/MountainCar-v0/SAC/g0.5-lr0.0001/n40960-offset20000",
+      "refits/MountainCar-v0/SAC/g0.5-lr0.0001/n40960-offset40000"
+    ],
+    "scores": [
+      -200.0,
+      -200.0,
+      -200.0
+    ],
+    "mean_validation": -200.0,
     "selected": false
   }
 ]

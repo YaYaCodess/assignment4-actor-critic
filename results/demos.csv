@@ -5,6 +5,6 @@ CartPole-v1,SAC,1,4010042,500.0,500,False,True,True
 Acrobot-v1,PPO,1,4017042,-113.0,114,True,False,True
 Acrobot-v1,A2C,1,4017042,-81.0,82,True,False,True
 Acrobot-v1,SAC,1,4017042,-111.0,112,True,False,True
-MountainCar-v0,PPO,1,8018042,-117.0,117,True,False,True
-MountainCar-v0,A2C,1,8018042,-118.0,118,True,False,True
-MountainCar-v0,SAC,1,8018042,-156.0,156,True,False,True
+MountainCar-v0,PPO,1,8018042,-149.0,149,True,False,True
+MountainCar-v0,A2C,1,8018042,-131.0,131,True,False,True
+MountainCar-v0,SAC,1,8018042,-200.0,200,False,True,False

@@ -60,6 +60,16 @@ class LearningTests(unittest.TestCase):
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_mountaincar_uses_one_native_step_per_decision(self):
+        batch = Collectors('MountainCar-v0', 8042, count=1)
+        try:
+            for i, action in enumerate([0, 2, 1, 0], start=1):
+                _, _, reward, _, _, _ = batch.step(torch.tensor([action]))
+                self.assertEqual(batch.steps, i)
+                self.assertEqual(reward.item(), -1.)
+        finally:
+            batch.close()
+
     def test_repeat_stops_at_limit(self):
         env = gym.make('MountainCar-v0', max_episode_steps=3)
         try:
