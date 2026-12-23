@@ -1,7 +1,8 @@
-"""Pair RecordVideo frames with simulator telemetry and hold the final result."""
+"""Synchronize replay frames with simulator telemetry and hold the final result."""
 import csv
 import json
 import math
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -31,10 +32,15 @@ def read(path):
 def trajectory(actor, row):
     """Replay every native action for telemetry, independently checking the logged result."""
     name = row['env']
-    env = gym.make(name)
+    # Decoding the raw MP4 can shift the image relative to the state.
+    # Render the same simulation states directly to keep the overlay synchronized.
+    os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
+    os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
+    env = gym.make(name, render_mode='rgb_array')
     try:
         obs, _ = env.reset(seed=int(row['seed']))
         states = [obs]
+        yield obs, Image.fromarray(env.render())
         score = 0
         while True:
             if (len(states)-1) % TASKS[name][0] == 0:
@@ -42,11 +48,11 @@ def trajectory(actor, row):
             obs, reward, term, trunc, _ = env.step(action)
             score += reward
             states.append(obs)
+            yield obs, Image.fromarray(env.render())
             if term or trunc:
                 break
         assert len(states) == int(row['steps']) + 1 and score == float(row['reward'])
         assert str(bool(term)) == row['terminated'] and str(bool(trunc)) == row['truncated']
-        return states
     finally:
         env.close()
 
@@ -108,21 +114,22 @@ def annotate(raw, output, actor, row, stats):
     frames = ffmpeg.read_frames(str(raw))
     info = next(frames)
     fps = round(info['fps'])
+    frames.close()
     with TemporaryDirectory(dir=output.parent) as tmp:
         path = Path(tmp) / output.name
         writer = ffmpeg.write_frames(str(path), (1040, 600), fps=fps, codec='libx264',
                                      macro_block_size=1, output_params=['-movflags', '+faststart'])
         writer.send(None)
         try:
-            for step, (pixels, state) in enumerate(zip(frames, states, strict=True)):
-                frame = Image.frombytes('RGB', info['size'], pixels)
+            for step, (state, frame) in enumerate(states):
+                assert frame.size == info['size']
                 result = panel(frame, state, row, stats, step).tobytes()
                 writer.send(result)
             for _ in range(3*fps):
                 writer.send(result)
         finally:
             writer.close()
-            frames.close()
+            states.close()
         path.replace(output)
 
 

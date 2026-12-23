@@ -91,7 +91,7 @@ The chart script generates W&B custom line panels and Matplotlib figures from th
 | [environments.py](environments.py) | Gymnasium collectors, observation transforms, success rules and RecordVideo |
 | [train.py](train.py) and [select_models.py](select_models.py) | Grid, validation, repeated fits and selection |
 | [evaluate.py](evaluate.py) and [benchmark.py](benchmark.py) | Checkpoint evaluation, demonstrations and serial timings |
-| [video_results.py](video_results.py) | Replays saved policies to overlay simulator measurements on raw recordings. Run `python video_results.py` to rebuild the clips. |
+| [video_results.py](video_results.py) | Renders each frame and its measurements together from the same simulator state. Run `python video_results.py` to rebuild the clips. |
 | [charts.py](charts.py) | W&B panels, figures and logging |
 | [test_project.py](test_project.py) and [verify.py](verify.py) | Unit tests, integrity checks and replay |
 | [Sweep](results/sweep.csv) and [selection](results/selection.json) | All grid scores, finalists, seed scores and actor paths |
