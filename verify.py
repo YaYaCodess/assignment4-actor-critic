@@ -87,9 +87,12 @@ def verify(root, replay):
                 recorded = evaluate(primary, env, int(demo['seed']), 1)[0]
                 for field in ('steps', 'reward', 'terminated', 'truncated', 'success'):
                     assert demo[field] == str(recorded[field]), (env, method, 'demo', field)
-            with VideoFileClip(str(root / 'videos' / f'{env}-{method}.mp4'), audio=False) as clip:
-                assert abs(clip.duration * clip.fps - int(demo['steps']) - 1) < 1
-                assert clip.get_frame(clip.duration / 2).std() > 1
+            for directory, hold in [('recordings', 0), ('videos', 3)]:
+                with VideoFileClip(str(root / directory / f'{env}-{method}.mp4'), audio=False) as clip:
+                    assert abs((clip.duration - hold) * clip.fps - int(demo['steps']) - 1) < 1
+                    assert clip.get_frame(clip.duration / 2).std() > 1
+                    if hold:
+                        assert tuple(clip.size) == (1040, 600)
             print(env, method, 'OK', flush=True)
 
 

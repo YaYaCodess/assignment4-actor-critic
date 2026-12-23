@@ -63,11 +63,13 @@ def run(root, videos=True):
             summary.append(stats)
             print(env, method, index, stats['mean_reward'], stats['successes'], flush=True)
             if videos and index == 0:
-                demos.append(record(actor, env, test_seed+10000, root / 'videos', method))
+                demos.append(record(actor, env, test_seed+10000, root / 'recordings', method))
     write_csv(root / 'episodes.csv', episodes)
     write_csv(root / 'summary.csv', summary)
     if videos:
         write_csv(root / 'demos.csv', demos)
+        from video_results import build
+        build(root)
 
 
 if __name__ == '__main__':

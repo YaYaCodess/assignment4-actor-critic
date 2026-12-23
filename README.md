@@ -16,6 +16,12 @@ Higher native return is better in each row. Values average the three training se
 | Acrobot-v1 | −94.28 | −102.22 | −109.18 | [PPO](results/videos/Acrobot-v1-PPO.mp4) · [A2C](results/videos/Acrobot-v1-A2C.mp4) · [SAC](results/videos/Acrobot-v1-SAC.mp4) |
 | MountainCar-v0 | −124.07 | −152.01 | −131.77 | [PPO](results/videos/MountainCar-v0-PPO.mp4) · [A2C](results/videos/MountainCar-v0-A2C.mp4) · [SAC](results/videos/MountainCar-v0-SAC.mp4) |
 
+### Reading the videos
+
+Each clip shows the running state and holds the final outcome for three seconds. The bottom counter gives the same actor’s success count on held-out starts. For Acrobot, watch the pink free tip cross the orange line. The goal requires a height strictly greater than +1. The original [Gymnasium RecordVideo files](results/recordings/) are also available.
+
+Compare [A2C reaching the flag in 118 steps](results/videos/MountainCar-v0-A2C.mp4) with [the same policy timing out on test 8](results/videos/MountainCar-v0-A2C-timeout.mp4). The timeout is an existing test with seed 8008049, counted once in the results.
+
 MountainCar illustrates why we recorded every test outcome. The A2C video shows a successful climb. That same checkpoint timed out on 52 of the 100 test starts.
 
 ![MountainCar held-out steps and test durations](results/charts/MountainCar-v0.png)
@@ -85,6 +91,7 @@ The chart script generates W&B custom line panels and Matplotlib figures from th
 | [environments.py](environments.py) | Gymnasium collectors, observation transforms, success rules and RecordVideo |
 | [train.py](train.py) and [select_models.py](select_models.py) | Grid, validation, repeated fits and selection |
 | [evaluate.py](evaluate.py) and [benchmark.py](benchmark.py) | Checkpoint evaluation, demonstrations and serial timings |
+| [video_results.py](video_results.py) | Replays saved policies to overlay simulator measurements on raw recordings. Run `python video_results.py` to rebuild the clips. |
 | [charts.py](charts.py) | W&B panels, figures and logging |
 | [test_project.py](test_project.py) and [verify.py](verify.py) | Unit tests, integrity checks and replay |
 | [Sweep](results/sweep.csv) and [selection](results/selection.json) | All grid scores, finalists, seed scores and actor paths |
